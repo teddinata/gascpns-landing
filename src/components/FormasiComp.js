@@ -537,6 +537,14 @@ const FormasiComp = () => {
                     </a>
                     .
                   </p>
+                ) : info ? (
+                  <p className="fm-muted">
+                    Salinan daftar formasi SSCASN sedang disiapkan dan biasanya siap dalam 20 menit. Sementara itu, buka{" "}
+                    <a href="https://sscasn.bkn.go.id/daftar-formasi/" target="_blank" rel="noopener noreferrer">
+                      daftar formasi SSCASN
+                    </a>
+                    .
+                  </p>
                 ) : (
                   <p className="fm-muted">Memuat pantauan formasi...</p>
                 )}
