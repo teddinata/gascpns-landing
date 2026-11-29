@@ -2,6 +2,7 @@ import React from "react";
 import NavbarComp from "./components/NavbarComp";
 import HeroComp from "./components/HeroComp";
 import FreeTryoutComp from "./components/FreeTryoutComp";
+import FormasiComp from "./components/FormasiComp";
 import ScoreCalculatorComp from "./components/ScoreCalculatorComp";
 import ContentComp from "./components/ContentComp";
 import TryoutComp from "./components/TryoutComp";
@@ -16,6 +17,7 @@ function App() {
       <main id="main-content" tabIndex={-1}>
         <HeroComp />
         <FreeTryoutComp />
+        <FormasiComp />
         <ScoreCalculatorComp />
         <RoadmapLeadComp />
         <ContentComp />

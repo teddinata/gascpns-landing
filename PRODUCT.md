@@ -34,7 +34,7 @@ Landing ini membuktikan, bukan menjanjikan: pengunjung langsung mengerjakan soal
 ## Capabilities and Constraints
 
 - Stack: Create React App (react-scripts 5), React 18.
-- Fitur landing: Simulasi Kilat 3 soal (TWK, TIU, TKP), Kalkulator SKD dengan ambang batas dan zona aman per jenis instansi, roadmap 4 fase, form lead (nama, WhatsApp, segmen) yang diteruskan ke WhatsApp admin, daftar paket tryout dari API, testimoni alumni.
+- Fitur landing: Cek Formasi (formasi CASN yang menerima ijazah pengunjung, dari salinan daftar formasi SSCASN di `api.gascpns.id/api/v1/formasi/*`, pratinjau 3 formasi tanpa login, daftar lengkap di app.gascpns.id/member/formasi), Simulasi Kilat 3 soal (TWK, TIU, TKP), Kalkulator SKD dengan ambang batas dan zona aman per jenis instansi, roadmap 4 fase, form lead (nama, WhatsApp, segmen) yang diteruskan ke WhatsApp admin, daftar paket tryout dari API, testimoni alumni.
 - Format CAT SKD: 110 soal dalam 100 menit (TWK 30, TIU 35, TKP 45), skor maksimal 550 (150/175/225).
 - Ambang batas yang dipakai: TWK 65, TIU 80, TKP 166 (seleksi CPNS terakhir). Ambang 2027 belum diumumkan.
 - Zona aman (Pusat 425, Pemda 395, Teknis/Kesehatan/Guru 405) berasal dari rekap skor nyata, dikonfirmasi pemilik produk 2026-11-26.
