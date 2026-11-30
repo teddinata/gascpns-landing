@@ -47,15 +47,6 @@ export function cocokQuery({ pendidikan, usia, provinsi, instansi, jalur }) {
   return q.toString();
 }
 
-export function sinceLabel(iso, now = Date.now()) {
-  if (!iso) return null;
-  const min = Math.max(0, Math.round((now - new Date(iso).getTime()) / 60000));
-  if (min < 2) return "baru saja";
-  if (min < 60) return `${min} menit lalu`;
-  if (min < 1440) return `${Math.round(min / 60)} jam lalu`;
-  return `${Math.round(min / 1440)} hari lalu`;
-}
-
 // SSCASN writes some jabatan in capitals ("PENATA KELOLA SISTEM DAN TEKNOLOGI INFORMASI"); show them in title case.
 const SMALL = new Set(["dan", "atau", "di", "ke", "dari", "untuk", "pada", "yang", "dengan", "serta"]);
 const KEEP = new Set(["RI", "DKI", "TIK", "UPT", "UPTD", "KPPG", "BPKP", "BPK", "PTP", "PSTI", "CHU", "CHG", "PTK", "SD", "SMP", "SMA", "SMK", "TU", "IT"]);

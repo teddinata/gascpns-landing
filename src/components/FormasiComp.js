@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import "../styles/formasi.css";
+import FormasiPeta from "./FormasiPeta";
 import { trackEvent } from "../utils/tracking";
 import { readSessionHint } from "../utils/sessionHint";
 import {
@@ -11,7 +12,6 @@ import {
   angka,
   cocokQuery,
   gajiLabel,
-  sinceLabel,
   titleCase,
 } from "../utils/formasi";
 
@@ -98,6 +98,12 @@ const FormasiCard = ({ f }) => {
       <ul className="fm-tags" aria-label="Keterangan formasi">
         <li className="fm-tag">{f.jenis_instansi === "daerah" ? "Daerah" : "Pusat"}</li>
         <li className="fm-tag">{f.pengadaan}</li>
+        {f.baru && <li className="fm-tag fm-tag-new">Baru</li>}
+        {f.jumlah_prodi > 0 && (
+          <li className={`fm-tag ${f.jumlah_prodi <= 5 ? "fm-tag-khusus" : ""}`}>
+            {f.jumlah_prodi <= 5 ? `Khusus ${f.jumlah_prodi} prodi` : `Terbuka untuk ${f.jumlah_prodi} prodi`}
+          </li>
+        )}
         {f.jalur !== "UMUM" && <li className="fm-tag fm-tag-jalur">Jalur {f.jalur.toLowerCase()}</li>}
         {f.butuh_str && <li className="fm-tag">Wajib STR</li>}
         {f.terbuka_disabilitas && <li className="fm-tag">Terbuka untuk disabilitas</li>}
@@ -204,6 +210,7 @@ const FormasiComp = () => {
   const [instansi, setInstansi] = useState("semua");
   const [jalur, setJalur] = useState([]);
   const [result, setResult] = useState({ state: "idle", data: null });
+  const [peta, setPeta] = useState(null);
   const [signedIn, setSignedIn] = useState(false);
   const [copied, setCopied] = useState(false);
   const resultRef = useRef(null);
@@ -257,6 +264,18 @@ const FormasiComp = () => {
   useEffect(() => {
     search();
   }, [search]);
+
+  useEffect(() => {
+    if (!prodi) return undefined;
+    let active = true;
+    fetch(`${API}/formasi/peta?${cocokQuery({ pendidikan: prodi, usia, instansi, jalur })}`)
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((d) => active && setPeta(d.data))
+      .catch(() => active && setPeta(null));
+    return () => {
+      active = false;
+    };
+  }, [prodi, usia, instansi, jalur]);
 
   const openSeleksi = info?.seleksi?.find((s) => s.status === "buka");
   const r = result.data?.ringkasan;
@@ -539,7 +558,7 @@ const FormasiComp = () => {
                   </p>
                 ) : info ? (
                   <p className="fm-muted">
-                    Salinan daftar formasi SSCASN sedang disiapkan dan biasanya siap dalam 20 menit. Sementara itu, buka{" "}
+                    Daftar formasi sedang disiapkan. Sementara itu, buka{" "}
                     <a href="https://sscasn.bkn.go.id/daftar-formasi/" target="_blank" rel="noopener noreferrer">
                       daftar formasi SSCASN
                     </a>
@@ -596,6 +615,12 @@ const FormasiComp = () => {
                         {usia !== null && <> untuk usia {usia} tahun</>}.
                         {r.gaji && <> Penghasilan yang dicantumkan Rp{(r.gaji[0] / 1e6).toLocaleString("id-ID", { maximumFractionDigits: 1 })} sampai {(r.gaji[1] / 1e6).toLocaleString("id-ID", { maximumFractionDigits: 1 })} juta per bulan.</>}
                       </p>
+                      {r.baru?.formasi > 0 && (
+                        <p className="fm-summary-new">
+                          <strong>+{angka(r.baru.formasi)} formasi baru</strong> ({angka(r.baru.kursi)} kursi) ditambahkan instansi dalam {r.baru.jam} jam
+                          terakhir.
+                        </p>
+                      )}
                       {provinsi && r.kursi_di_provinsi !== null && (
                         <p className="fm-summary-note">
                           <strong className="num">{angka(r.kursi_di_provinsi)}</strong> kursi jelas di {provinsi}.{" "}
@@ -624,6 +649,15 @@ const FormasiComp = () => {
                       </div>
                     )}
 
+                    <FormasiPeta
+                      data={peta}
+                      provinsi={provinsi}
+                      onPick={(name) => {
+                        setProvinsi(name);
+                        trackEvent("formasi_peta_pick", { provinsi: name || "semua", pendidikan: prodi });
+                      }}
+                    />
+
                     {groups.map((g) => (
                       <React.Fragment key={g.key}>
                         <h3 className="fm-result-sub fm-list-title">{g.title}</h3>
@@ -641,8 +675,8 @@ const FormasiComp = () => {
                           Masih ada <span className="num">{angka(sisa)}</span> formasi lagi untuk ijazahmu.
                         </p>
                         <p className="fm-unlock-copy">
-                          Buka daftar lengkapnya di akun GASCPNS gratis: urutkan per gaji, simpan formasi incaran, dan dapat
-                          kabar saat instansi menambah formasi yang menerima ijazahmu.
+                          Buka daftar lengkapnya di akun GASCPNS gratis: lihat peluangmu dari skor tryout, saring formasi yang
+                          khusus jurusanmu, simpan formasi incaran, dan dapat kabar saat ada formasi baru.
                         </p>
                         <a
                           href={unlockHref}
@@ -672,7 +706,7 @@ const FormasiComp = () => {
               <a href="https://sscasn.bkn.go.id/daftar-formasi/" target="_blank" rel="noopener noreferrer">
                 SSCASN BKN
               </a>
-              {info?.dicek && <>, disalin {sinceLabel(info.dicek)}</>}. Server GASCPNS memperbaruinya tiap 20 menit. Pastikan rincian di
+              {info?.dicek && <>, data per {new Date(info.dicek).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}</>}. Pastikan rincian di
               SSCASN sebelum mendaftar. GASCPNS bukan situs resmi BKN.
             </p>
           </div>
