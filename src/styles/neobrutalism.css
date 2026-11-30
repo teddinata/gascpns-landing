@@ -338,7 +338,8 @@ button.numbox:hover {
   text-decoration-thickness: 2px;
 }
 
-@media (min-width: 1024px) {
+/* Six links plus the two actions need about 1160px; narrower screens get the Menu button. */
+@media (min-width: 1180px) {
   .nav-toggle {
     display: none;
   }
@@ -363,6 +364,7 @@ button.numbox:hover {
   .nav-links a {
     min-height: 44px;
     padding-inline: 10px;
+    white-space: nowrap;
     border: 0;
     border-radius: var(--r-sm);
     font-size: 0.97rem;

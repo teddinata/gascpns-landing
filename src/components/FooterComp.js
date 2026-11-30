@@ -9,11 +9,16 @@ const CONTACTS = [
 ];
 
 const PAGE_LINKS = [
-  { href: "#simulasi-kilat", label: "Simulasi Kilat CAT" },
-  { href: "#kalkulator-skd", label: "Kalkulator SKD" },
-  { href: "#roadmap-2027", label: "Roadmap 2027" },
-  { href: "#tryout", label: "Paket tryout" },
-  { href: "#testimoni", label: "Alumni" },
+  { href: "/tryout-skd-cpns", label: "Tryout SKD CPNS" },
+  { href: "/kalkulator-skor-skd", label: "Kalkulator skor SKD" },
+  { href: "/formasi-cpns-2026", label: "Formasi CPNS 2026 per jurusan" },
+  { href: "/formasi-cpns-2026/s1", label: "Formasi CPNS 2026 lulusan S-1" },
+  { href: "/formasi-cpns-2026/d3", label: "Formasi CPNS 2026 lulusan D-III" },
+  { href: "/formasi-cpns-2026/sma", label: "Formasi CPNS 2026 lulusan SMA/SMK" },
+  { href: "/#cek-formasi", label: "Cek formasi untuk ijazahmu" },
+  { href: "/#simulasi-kilat", label: "Simulasi Kilat CAT" },
+  { href: "/#testimoni", label: "Alumni" },
+  { href: "/#roadmap-2027", label: "Roadmap 2027" },
 ];
 
 const FooterComp = () => {
@@ -48,8 +53,8 @@ const FooterComp = () => {
             </p>
           </div>
 
-          <nav aria-label="Bagian halaman">
-            <h3 className="footer-heading">Di halaman ini</h3>
+          <nav aria-label="Halaman GASCPNS">
+            <h3 className="footer-heading">Halaman</h3>
             <ul className="footer-links">
               {PAGE_LINKS.map((l) => (
                 <li key={l.href}>

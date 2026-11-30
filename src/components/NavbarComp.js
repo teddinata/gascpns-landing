@@ -2,14 +2,13 @@ import React, { useEffect, useState } from "react";
 import { trackEvent } from "../utils/tracking";
 import { readSessionHint, dashboardUrl } from "../utils/sessionHint";
 
+// Real pages first, so crawlers and people reach them from every page; home sections as /#anchor.
 const LINKS = [
-  { href: "#tryout-gratis", label: "Tryout gratis" },
-  { href: "#cek-formasi", label: "Cek formasi" },
-  { href: "#simulasi-kilat", label: "Simulasi Kilat" },
-  { href: "#kalkulator-skd", label: "Kalkulator SKD" },
-  { href: "#roadmap-2027", label: "Roadmap 2027" },
-  { href: "#tryout", label: "Paket Tryout" },
-  { href: "#testimoni", label: "Alumni" },
+  { href: "/#tryout-gratis", label: "Tryout gratis" },
+  { href: "/tryout-skd-cpns", label: "Tryout SKD" },
+  { href: "/formasi-cpns-2026", label: "Formasi 2026" },
+  { href: "/kalkulator-skor-skd", label: "Kalkulator SKD" },
+  { href: "/#tryout", label: "Paket tryout" },
 ];
 
 const NavbarComp = () => {
@@ -34,7 +33,7 @@ const NavbarComp = () => {
       </a>
 
       <div className="wrap nav-bar">
-        <a href="#hero" className="nav-logo" aria-label="GASCPNS, ke atas halaman">
+        <a href="/" className="nav-logo" aria-label="GASCPNS, ke beranda">
           <img
             src="/logo-gascpns-biru-480.png"
             alt="GASCPNS"
